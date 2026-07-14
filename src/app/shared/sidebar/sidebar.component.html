@@ -1,0 +1,23 @@
+<div class="sidebar d-flex flex-column">
+  <!-- Logo Section -->
+  <div class="sidebar-brand d-flex align-items-center py-4 px-3 mb-2">
+    <div class="logo-icon bg-primary text-white d-flex align-items-center justify-content-center me-2">
+      <i class="bi bi-building"></i>
+    </div>
+    <div class="brand-text">
+      <h6 class="mb-0 fw-bold text-white">Building Code Auditor</h6>
+      <small class="text-muted d-block" style="font-size: 0.7rem; color: #8892B0 !important;">AI Powered Compliance Analysis</small>
+    </div>
+  </div>
+
+  <!-- Navigation Links -->
+  <ul class="nav flex-column w-100 flex-grow-1">
+    <li class="nav-item mb-1" *ngFor="let item of navItems">
+      <a [routerLink]="item.route" routerLinkActive="active" class="nav-link d-flex align-items-center px-4 py-2 text-decoration-none">
+        <i class="bi {{item.icon}} me-3 fs-5"></i>
+        <span class="fs-6">{{item.label}}</span>
+        <i class="bi bi-chevron-right ms-auto small" *ngIf="item.label === 'Dashboard'"></i>
+      </a>
+    </li>
+  </ul>
+</div>

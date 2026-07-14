@@ -1,0 +1,96 @@
+<div class="dashboard-container">
+  
+  <!-- Summary Cards Row -->
+  <div class="row g-4 mb-4">
+    <div class="col-12 col-md-6 col-xl-3" *ngFor="let card of summaryCards">
+      <div class="custom-card p-4 h-100 d-flex flex-column justify-content-center position-relative">
+        <div class="d-flex align-items-start justify-content-between mb-3">
+          <div class="icon-box rounded-circle d-flex align-items-center justify-content-center p-3 {{card.iconBg}}" style="width: 50px; height: 50px;">
+            <i class="bi {{card.icon}} fs-4"></i>
+          </div>
+          <div class="text-end">
+            <p class="text-muted mb-1 fs-6">{{card.title}}</p>
+            <h3 class="mb-0 fw-bold">{{card.value}}</h3>
+          </div>
+        </div>
+        <div class="mt-auto">
+          <span class="small fw-medium {{card.trendColor}}">{{card.trend}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Row -->
+  <div class="row g-4">
+    <!-- Chart Section -->
+    <div class="col-12 col-lg-5">
+      <div class="custom-card p-4 h-100">
+        <h5 class="fw-bold mb-4">Compliance Overview</h5>
+        
+        <div class="d-flex align-items-center h-100 pb-4">
+          <!-- Chart Container -->
+          <div class="chart-wrapper position-relative" style="width: 200px; height: 200px;">
+            <canvas baseChart
+              [data]="doughnutChartData"
+              [type]="doughnutChartType"
+              [options]="doughnutChartOptions">
+            </canvas>
+            <!-- Center Text -->
+            <div class="chart-center-text position-absolute top-50 start-50 translate-middle text-center w-100">
+              <h2 class="fw-bold mb-0">{{overallCompliance}}%</h2>
+              <small class="text-muted" style="font-size: 0.7rem;">Overall Compliance</small>
+            </div>
+          </div>
+          
+          <!-- Custom Legend -->
+          <div class="ms-4">
+            <div class="d-flex align-items-center mb-3">
+              <span class="legend-dot rounded-circle bg-success d-inline-block me-2" style="width: 10px; height: 10px;"></span>
+              <span class="text-muted me-3">Compliant</span>
+              <span class="fw-bold ms-auto">{{compliantCount}}</span>
+            </div>
+            <div class="d-flex align-items-center mb-3">
+              <span class="legend-dot rounded-circle bg-danger d-inline-block me-2" style="width: 10px; height: 10px;"></span>
+              <span class="text-muted me-3">Non-Compliant</span>
+              <span class="fw-bold ms-auto">{{nonCompliantCount}}</span>
+            </div>
+            <div class="d-flex align-items-center">
+              <span class="legend-dot rounded-circle bg-warning d-inline-block me-2" style="width: 10px; height: 10px;"></span>
+              <span class="text-muted me-3">In Review</span>
+              <span class="fw-bold ms-auto">{{inReviewCount}}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="col-12 col-lg-7">
+      <div class="custom-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h5 class="fw-bold mb-0">Recent Projects</h5>
+          <a href="#" class="text-decoration-none text-primary fw-medium small">View All</a>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="table table-borderless align-middle mb-0">
+            <thead class="border-bottom">
+              <tr>
+                <th class="text-dark fw-bold pb-3">Project Name</th>
+                <th class="text-dark fw-bold pb-3">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let proj of recentProjects" class="border-bottom">
+                <td class="py-3 text-dark fw-medium">{{proj.name}}</td>
+                <td class="py-3"><span class="fw-medium {{proj.statusClass}}">{{proj.status}}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,37 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #F8F9FA;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* Custom Colors */
+:root {
+  --sidebar-bg: #0A192F;
+  --sidebar-hover: #172A45;
+  --sidebar-active: #1D3557;
+  --sidebar-text: #8892B0;
+  --sidebar-text-active: #CCD6F6;
+  --sidebar-accent: #64FFDA;
+  
+  --card-bg: #FFFFFF;
+  --text-primary: #112A46;
+  --text-secondary: #6B7280;
+  
+  --success: #10B981;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+}
+
+/* Utility for card shadows */
+.custom-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  border: none;
+}
+

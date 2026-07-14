@@ -1,0 +1,34 @@
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  position: sticky;
+  top: 0;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #10B981, #3B82F6);
+}
+
+.nav-link {
+  color: var(--sidebar-text);
+  font-weight: 400;
+  border-left: 3px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--sidebar-text-active);
+  background-color: var(--sidebar-hover);
+}
+
+.nav-link.active {
+  color: #FFFFFF;
+  background-color: var(--sidebar-active);
+  border-left-color: #3B82F6;
+  font-weight: 500;
+}
